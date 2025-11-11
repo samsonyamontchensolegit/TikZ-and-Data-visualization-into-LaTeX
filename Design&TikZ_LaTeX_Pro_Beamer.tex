@@ -1,0 +1,467 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[paperwidth=11in,paperheight=8in]{geometry}
+\usepackage{tkz-euclide}
+\usepackage{tikz}
+\usepackage{tikz-3dplot}
+\usetikzlibrary{arrows.meta}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{pgfplotstable}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{amsmath}
+
+\pgfplotstableread{
+	Jour Série1 Série2 Série3
+	1 5 4 6
+	2 8 7 5
+	3 6 6 7
+	4 10 9 11
+	5 9 8 10
+	6 12 11 12
+	7 7 6 8
+}\datatable
+
+\usepackage{sansmath}
+
+\pgfplotstableread{
+	Jour   Observé  Prévu
+	1      5        6
+	2      8        7
+	3      6        5
+	4      10       9
+	5      9        8
+	6      12       11
+	7      7        6
+}\datatableA
+
+\begin{document}
+	
+	% ===== COVER PAGE =====
+	\begin{titlepage}
+		\pagecolor{blue!15}
+		\begin{center}
+		
+			\begin{tikzpicture}
+				\fill[blue!40] (0,0) circle (3cm);
+				\fill[cyan!60] (-1,0.5) circle (1.5cm);
+				\fill[teal!50] (1,-0.5) circle (1.2cm);
+			\end{tikzpicture}
+			
+	
+			
+			{\Huge \textbf{\textcolor{blue!80}{Geometry and Data}}}\\
+			\vspace{0.5cm}
+			{\Huge \textbf{\textcolor{blue!80}{Visualization}}}\\
+			
+			\vspace{1cm}
+			
+			{\Large \textcolor{teal!70}{A Comprehensive Collection of}}\\
+			{\Large \textcolor{teal!70}{3D Shapes, Vectors \& Charts}}
+			
+		
+			% Decorative elements
+			\begin{tikzpicture}
+				\draw[line width=2pt, cyan!60] (-5,0) -- (5,0);
+				\foreach \x in {-4,-2,0,2,4}
+				\filldraw[teal!50] (\x,0) circle (3pt);
+			\end{tikzpicture}
+			
+			
+			
+			{\large Mathematical Illustrations}\\
+			\vspace{0.3cm}
+			{\large \today}
+			
+			\vspace{1cm}
+			
+			% Bottom decoration
+			\begin{tikzpicture}
+				\fill[blue!30, opacity=0.7] (-6,-1) rectangle (6,0);
+				\draw[line width=1pt, white] (-5.5,-0.5) -- (5.5,-0.5);
+			\end{tikzpicture}
+			
+		\end{center}
+	\end{titlepage}
+	
+	\nopagecolor
+	\newpage
+	
+	% ===== CONTENT WITH ANNOTATIONS =====
+	
+	\section*{Figure 1: Oblique Rectangular Prism}
+	\begin{center}
+		\begin{tikzpicture}[scale=1]
+			\tkzDefPoints{0/0/O,5/0/M,5/3/R,0/3/Q}
+			\tkzDefPoints{-3/2/P,2/2/N,2/5/S,-3/5/T}
+			\tkzDrawPolygon(P,N,S,T)
+			\tkzDrawPolygon(O,M,R,Q)
+			\tkzDrawPolygon(O,P)
+			\tkzDrawPolygon(T,Q)
+			%\tkzDrawPolygon[fill=red!2](P,O,M,N)
+			\tkzDrawPolygon(S,R)
+			\tkzDrawPolygon(N,M)
+			\tkzLabelPoints[below](O)
+			\tkzLabelPoints[right](M,R)
+			\tkzLabelPoints[above right](S,N)
+			\tkzLabelPoints[above left](P,T)
+			\tkzLabelPoints[below left](Q)
+		\end{tikzpicture}
+	\end{center}
+	\textit{An oblique prism with rectangular bases PNST and OMRQ. The edges OP, TQ, SR, and NM connect corresponding vertices.}
+	
+	\vspace{1cm}
+	
+	\section*{Figure 2: Cube with Internal Octahedron}
+	\begin{center}
+		\begin{tikzpicture}[scale=1.5]
+			\tkzDefPoints{0/0/A,5/0/B,5/5/F,0/5/E}
+			\tkzDefPoints{2/2/D,7/2/C,7/7/G,2/7/H}
+			\tkzDrawPolygon(A,B,F,E)
+			\tkzDrawPolygon(G,C)
+			\tkzDrawPolygon(G,H)
+			\tkzDrawPolygon[dashed](A,D)
+			\tkzDrawPolygon(H,E)
+			\tkzDrawPolygon(G,F)
+			\tkzDrawPolygon(B,C)
+			\tkzDefMidPoint(A,C)
+			\tkzDrawPolygon[dashed](D,C)
+			\tkzDrawPolygon[dashed](D,H)
+			\tkzGetPoint{I}
+			\tkzDrawPoint(I)
+			
+			\tkzDefMidPoint(A,C)
+			\tkzGetPoint{I}
+			\tkzDrawPoint(I)
+			
+			\tkzDefMidPoint(A,H)
+			\tkzGetPoint{N}
+			\tkzDrawPoint(N)
+			\tkzDefMidPoint(B,G)
+			\tkzGetPoint{L}
+			\tkzDrawPoint(L)
+			
+			\tkzDefMidPoint(H,F)
+			\tkzGetPoint{J}
+			\tkzDrawPoint(J)
+			
+			\tkzDefMidPoint(H,C)
+			\tkzGetPoint{M}
+			\tkzDrawPoint(M)
+			
+			\tkzDefMidPoint(A,F)
+			\tkzGetPoint{K}
+			\tkzDrawPoint(K)
+			
+			\tkzDrawPolygon(N,K,I,L,J,N,I)
+			\tkzDrawPolygon(J,K,L)
+			\tkzDrawPolygon[dashed](N,M)
+			\tkzDrawPolygon[dashed](L,M)
+			\tkzDrawPolygon[dashed](I,M)
+			\tkzDrawPolygon[dashed](J,M)
+			
+			\tkzLabelPoints(A)
+			\tkzLabelPoints(B)
+			\tkzLabelPoints[below](I)
+			\tkzLabelPoints[right](C,G,F)
+			\tkzLabelPoints[left](D,H,E)
+			
+			\tkzLabelPoints[right](L)
+			\tkzLabelPoints[left](N)
+			\tkzLabelPoints[below](I)
+			\tkzLabelPoints[above](J)
+			\tkzLabelPoint[above left,xshift=5pt,yshift=3pt](K){$K$}
+			\tkzLabelPoint[left,xshift=-1pt,yshift=3pt](M){$M$}
+		\end{tikzpicture}
+	\end{center}
+	\textit{A cube ABCDEFGH with an inscribed octahedron. Points I, J, K, L, M, N are midpoints of edges and diagonals, forming the octahedron vertices.}
+	
+	\vspace{1cm}
+	
+	\section*{Figure 3: Plane in 3D Space}
+	\begin{center}
+		\tdplotsetmaincoords{60}{120}
+		\begin{tikzpicture}[tdplot_main_coords,scale=1.7]
+			\fill[blue!20,opacity=0.5] (0,0,3) -- (3,0,0) -- (3,3,0) -- (0,3,3) -- cycle;
+			\draw[thick,->] (0,0,0) -- (4,0,0) node[anchor=north east]{$x$};
+			\draw[thick,->] (0,0,0) -- (0,4,0) node[anchor=north west]{$y$};
+			\draw[thick,->] (0,0,0) -- (0,0,4) node[anchor=south]{$z$};
+			\coordinate (P) at (2,1,1.5);
+			\filldraw[red] (P) circle (2pt) node[above,xshift=-1pt]{$P$};
+		\end{tikzpicture}
+	\end{center}
+	\textit{A plane in 3D Cartesian coordinates with axes x, y, and z. Point P lies on the shaded plane.}
+	
+	\vspace{1cm}
+	
+	\section*{Figure 4: Triangular Prism with Pyramid}
+	\begin{center}
+		\begin{tikzpicture}[scale=1.7]
+			\coordinate (A) at (0,0);
+			\coordinate (B) at (3,0);
+			\coordinate (C) at (1,2);
+			\coordinate (D) at (0,4);
+			\coordinate (E) at (3,4);
+			\coordinate (F) at (1,6);
+			\coordinate (S) at (7,3);
+			\draw (A) -- (B);
+			\draw (D) -- (E) -- (F) -- cycle;
+			\draw (A) -- (D);
+			\draw (B) -- (E);
+			\draw[dashed] (F) -- (C) -- (A);
+			\draw[dashed] (C) -- (B);
+			\draw (F) -- (S);
+			\draw (E) -- (S);
+			\draw[dashed] (C) -- (S);
+			\draw (B) -- (S);
+			
+			\node[xshift=-4pt,yshift=-7pt] at (A) {A};
+			\node[xshift=4pt,yshift=-7pt] at (B) {B};
+			\node[yshift=0pt,xshift=-8pt] at (C) {C};
+			\node[xshift=-6pt] at (D) {D};
+			\node[xshift=6pt,yshift=5pt] at (E) {E};
+			\node[yshift=5pt] at (F) {F};
+			\node[xshift=5pt] at (S) {S};
+		\end{tikzpicture}
+	\end{center}
+	\textit{A triangular prism ABC-DEF with a pyramid attached. The apex S connects to vertices B, C, E, and F.}
+	
+	\vspace{1cm}
+	
+	\section*{Figure 5: Rectangular Parallelepiped (Box)}
+	\begin{center}
+		\begin{tikzpicture}[scale=1.9]
+			\coordinate (A) at (0,0);
+			\coordinate (B) at (3,0);
+			\coordinate (C) at (4,1);
+			\coordinate (D) at (1,1);
+			\coordinate (E) at (0,3);
+			\coordinate (F) at (3,3);
+			\coordinate (G) at (4,4);
+			\coordinate (H) at (1,4);
+			
+			\draw (B) -- (C) -- (G) -- (F) -- (B) -- cycle;
+			\draw (G) -- (H) -- (E) -- (F);
+			\draw (E) -- (A) -- (B);
+			\draw[dashed] (H) -- (D) -- (A);
+			\draw[dashed] (D) -- (C);
+			
+			\node[below left] at (A) {A};
+			\node[below right] at (B) {B};
+			\node[right] at (C) {C};
+			\node[above left,xshift=-2pt,yshift=-7pt] at (D) {D};
+			\node[left,yshift=-3pt] at (E) {E};
+			\node[above right,yshift=-11pt] at (F) {F};
+			\node[right] at (G) {G};
+			\node[left,yshift=2pt] at (H) {H};
+		\end{tikzpicture}
+	\end{center}
+	\textit{A rectangular parallelepiped (box) ABCDEFGH shown in oblique projection. Dashed lines indicate hidden edges.}
+	
+	\vspace{1cm}
+	
+	\section*{Figure 6: Rectangular Box with Pyramid}
+	\begin{center}
+		\begin{tikzpicture}[scale=1.7]
+			\coordinate (A) at (0,0);
+			\coordinate (B) at (3,0);
+			\coordinate (C) at (4,1);
+			\coordinate (D) at (1,1);
+			\coordinate (E) at (0,3);
+			\coordinate (F) at (3,3);
+			\coordinate (G) at (4,4);
+			\coordinate (H) at (1,4);
+			\coordinate (S) at (2,6);
+			\coordinate (O) at (2,0.5);
+			
+			\draw (B) -- (C) -- (G) -- (F) -- (B) -- cycle;
+			\draw[dashed] (G) -- (H) -- (E);
+			\draw (E) -- (A) -- (B);
+			\draw[dashed] (H) -- (D) -- (A);
+			\draw[dashed] (D) -- (C);
+			\draw (E) -- (S);
+			\draw[dashed] (H) -- (S);
+			\draw (G) -- (S);
+			\draw (F) -- (S);
+			\draw (E) -- (F);
+			\draw[dashed] (A) -- (C);
+			\draw[dashed] (B) -- (D);
+			
+			\node[below left] at (A) {A};
+			\node[below right] at (B) {B};
+			\node[right] at (C) {C};
+			\node[above left,xshift=-2pt,yshift=-7pt] at (D) {D};
+			\node[left,yshift=-3pt] at (E) {E};
+			\node[above right,yshift=-11pt] at (F) {F};
+			\node[right] at (G) {G};
+			\node[left,xshift=15pt,yshift=-8pt] at (H) {H};
+			\node[above right,xshift=-3pt] at (S) {S};
+			\node[below left] at (O) {O};
+		\end{tikzpicture}
+	\end{center}
+	\textit{A rectangular box ABCDEFGH with a pyramid on top. The apex S connects to the top face EFGH, with center O marked on the base.}
+	
+	\vspace{1cm}
+	
+	\section*{Figure 7: Three Vectors in 3D Space}
+	\begin{center}
+		\tdplotsetmaincoords{60}{110}
+		\begin{tikzpicture}[tdplot_main_coords, scale=1.7]
+			\draw[thick,->] (0,0,0) -- (5,0,0) node[anchor=north east]{$x$};
+			\draw[thick,->] (0,0,0) -- (0,5,0) node[anchor=north west]{$y$};
+			\draw[thick,->] (0,0,0) -- (0,0,5) node[anchor=south]{$z$};
+			\coordinate (A) at (2,1,0);
+			\coordinate (B) at (3,2,1);
+			\coordinate (C) at (1,4,2);
+			\draw[->, red, thick] (0,0,0) -- (A) node[midway, below left]{$\vec{u}$};
+			\draw[->, blue, thick] (0,0,0) -- (B) node[midway, right]{$\vec{v}$};
+			\draw[->, green, thick] (0,0,0) -- (C) node[midway, left]{$\vec{w}$};
+			\foreach \p/\n in {A/A, B/B, C/C} {
+				\filldraw[black] (\p) circle (2pt) node[above]{$\n$};
+			}
+		\end{tikzpicture}
+	\end{center}
+	\textit{Three vectors $\vec{u}$, $\vec{v}$, and $\vec{w}$ originating from the origin in 3D Cartesian space, terminating at points A, B, and C respectively.}
+	
+	
+	
+	\section*{Figure 8: Triangle with Altitude}
+	\begin{center}
+		\begin{tikzpicture}[scale=2]
+			\coordinate (A) at (0,0);
+			\coordinate (B) at (4,0);
+			\coordinate (C) at (2,3);
+			\draw[thick] (A) -- (B) -- (C) -- cycle;
+			\draw[dashed, red] (C) -- ($(A)!(C)!(B)$) coordinate (H);
+			\filldraw[black] (A) circle (2pt) node[below left]{A};
+			\filldraw[black] (B) circle (2pt) node[below right]{B};
+			\filldraw[black] (C) circle (2pt) node[above,yshift=2pt]{C};
+			\filldraw[red] (H) circle (2pt) node[below,yshift=-2pt]{H};
+		\end{tikzpicture}
+	\end{center}
+	\textit{Triangle ABC with altitude CH drawn from vertex C perpendicular to base AB, meeting at point H.}
+	\newpage
+	\vspace{2cm}
+	
+	\section*{Figure 9: Parallelogram with Vectors}
+	\begin{center}
+		\begin{tikzpicture}[scale=3]
+			\coordinate (A) at (0,0);
+			\coordinate (B) at (3,0);
+			\coordinate (C) at (4,2);
+			\coordinate (D) at (1,2);
+			\draw[thick] (A) -- (B) -- (C) -- (D) -- cycle;
+			\draw[->, thick, red] (A) -- (B) node[midway, below]{\(\vec{u}\)};
+			\draw[->, thick, blue] (A) -- (D) node[midway, left]{\(\vec{v}\)};
+			\foreach \p/\n in {A/A, B/B, C/C, D/D} {
+				\filldraw (\p) circle (2pt) node[above right]{\n};
+			}
+		\end{tikzpicture}
+	\end{center}
+	\textit{Parallelogram ABCD with vectors $\vec{u}$ and $\vec{v}$ representing adjacent sides AB and AD.}
+	
+	\vspace{1cm}
+	
+	\section*{Figure 10: 3D Paraboloid Surface}
+	\begin{center}
+		\begin{tikzpicture}[scale=1.5]
+			\begin{axis}[
+				width=10cm, height=7cm,
+				xlabel={$x$}, ylabel={$y$}, zlabel={$z$},
+				view={60}{30},
+				]
+				\addplot3[surf, domain=0:3, y domain=0:3] {x^2 + y^2};
+			\end{axis}
+		\end{tikzpicture}
+	\end{center}
+	\textit{3D surface plot of the paraboloid $z = x^2 + y^2$ over the domain $[0,3] \times [0,3]$.}
+	
+	\vspace{1cm}
+	
+	\section*{Figure 11: Multi-Series Line Chart}
+	\begin{center}
+		\begin{tikzpicture}[scale=1.5]
+			\begin{axis}[
+				width=10cm, height=5cm,
+				xlabel={Day}, ylabel={Value},
+				grid=major,
+				legend style={at={(0.95,0.95)}, anchor=north east},
+				]
+				\addplot[blue, thick, mark=*] table[x=Jour, y=Série1]{\datatable}; \addlegendentry{Series 1}
+				\addplot[red, thick, mark=square*] table[x=Jour, y=Série2]{\datatable}; \addlegendentry{Series 2}
+				\addplot[green, thick, mark=triangle*] table[x=Jour, y=Série3]{\datatable}; \addlegendentry{Series 3}
+			\end{axis}
+		\end{tikzpicture}
+	\end{center}
+	\textit{Line chart showing three data series over a 7-day period. Each series is distinguished by color and marker shape.}
+	
+	\vspace{1cm}
+	
+	\section*{Figure 12: Observed Values Time Series}
+	\begin{center}
+		\begin{tikzpicture}[scale=1.5]
+			\begin{axis}[
+				title={\textbf{Changes in Observed Values}},
+				xlabel={\textbf{Days}},
+				ylabel={\textbf{Value}},
+				grid=major,
+				width=10cm,
+				height=6cm,
+				thick,
+				smooth,
+				every axis plot/.append style={mark=*},
+				axis line style={thick},
+				tick style={thick},
+				legend style={
+					at={(0.98,0.02)},
+					anchor=south east,
+					font=\small,
+					fill=white,
+					draw=none
+				}
+				]
+				\addplot[blue, very thick, mark=*] 
+				table[x=Jour, y=Observé]{\datatableA};
+				\addlegendentry{Observed}
+			\end{axis}
+		\end{tikzpicture}
+	\end{center}
+	\textit{Time series plot showing observed values over 7 days with a smooth interpolation connecting data points.}
+	
+	\vspace{1cm}
+	
+	\section*{Figure 13: Grouped Bar Chart Comparison}
+	\begin{center}
+		\begin{tikzpicture}[scale=1.5]
+			\begin{axis}[
+				ybar,
+				bar width=12pt,
+				width=10cm,
+				height=7cm,
+				xlabel={\textbf{Days}},
+				ylabel={\textbf{Value}},
+				ymin=0,
+				ymax=15,
+				xtick=data,
+				grid=major,
+				legend style={
+					at={(0.98,0.98)},
+					anchor=north east,
+					font=\small,
+					fill=white,
+					draw=none
+				},
+				nodes near coords,
+				every node near coord/.append style={font=\small}
+				]
+				\addplot[blue, fill=blue!50] table[x=Jour, y=Observé]{\datatableA};
+				\addplot[red, fill=red!50] table[x=Jour, y=Prévu]{\datatableA};
+				\addlegendentry{Observed}
+				\addlegendentry{Predicted}
+			\end{axis}
+		\end{tikzpicture}
+	\end{center}
+	\textit{Grouped bar chart comparing observed versus predicted values over a 7-day period. Values are labeled on top of each bar.}
+	
+\end{document}
